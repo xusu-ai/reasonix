@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <strong>简体中文</strong>
+  <strong>English</strong>
   &nbsp;·&nbsp;
-  <a href="./README_EN.md">English</a>
+  <a href="./README.md">简体中文</a>
   &nbsp;·&nbsp;
-  <a href="https://esengine.github.io/DeepSeek-Reasonix/">官方网站</a>
+  <a href="https://esengine.github.io/DeepSeek-Reasonix/">Website</a>
   &nbsp;·&nbsp;
-  <a href="./docs/ARCHITECTURE.md">架构文档</a>
+  <a href="./docs/ARCHITECTURE.md">Architecture</a>
 </p>
 
 <p align="center">
@@ -20,49 +20,49 @@
 
 ---
 
-# Reasonix — DeepSeek 原生代码代理框架
+# Reasonix — DeepSeek-Native Coding Agent Framework
 
-Reasonix 是一个为 **DeepSeek V4 系列模型** 深度优化的代码代理框架。缓存优先的设计大幅降低 API 调用成本，Flash 优先的模型选择策略在保证质量的同时控制开支。
+Reasonix is a coding agent framework deeply optimized for **DeepSeek V4 series models**. Its cache-first architecture significantly reduces API token costs, while the flash-first model selection strategy balances quality and cost.
 
-## 核心特性
+## Key Features
 
-- 🧠 **DeepSeek V4 原生** — 专为 DeepSeek V4 模型设计，充分利用其推理能力
-- ⚡ **缓存优先** — 系统提示前缀缓存，大幅降低 token 消耗
-- 💰 **Flash 优先** — 默认使用 V4-Flash 模型，智能降级/升级策略
-- 🛠️ **38+ 原生工具** — 文件操作、代码编辑、终端执行、MCP 扩展
-- 🌐 **Web Dashboard** — 内置 Web 管理界面，支持远程访问
-- 📦 **一键安装** — `npm install -g reasonix` 即可使用
+- 🧠 **DeepSeek V4 Native** — Purpose-built for DeepSeek V4 models, leveraging their full reasoning capability
+- ⚡ **Cache-First** — System prompt prefix caching dramatically reduces token consumption
+- 💰 **Flash-First** — Defaults to V4-Flash with intelligent de-escalation/escalation strategy
+- 🛠️ **38+ Native Tools** — File operations, code editing, terminal execution, MCP extensions
+- 🌐 **Web Dashboard** — Built-in web management interface with remote access support
+- 📦 **One-Command Install** — `npm install -g reasonix` to get started
 
-## 安装
+## Installation
 
 ```bash
 npm install -g reasonix
 ```
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 设置 API Key
+# Set your API Key
 export DEEPSEEK_API_KEY='your-deepseek-api-key'
 
-# 启动代码编辑对话
+# Start a code editing session
 reasonix code /path/to/project
 
-# 单次任务执行
-reasonix run "修复 src/app.ts 中的类型错误"
+# Run a one-shot task
+reasonix run "fix type errors in src/app.ts"
 ```
 
-## 命令列表
+## Commands
 
-| 命令 | 用途 |
-|------|------|
-| `reasonix code [dir]` | 代码编辑对话 |
-| `reasonix chat` | 通用对话 |
-| `reasonix run <task>` | 单次任务执行 |
-| `reasonix commit` | 生成 commit 消息 |
-| `reasonix doctor` | 健康检查 |
-| `reasonix sessions` | 会话管理 |
-| `reasonix stats` | 使用统计 |
+| Command | Usage |
+|---------|-------|
+| `reasonix code [dir]` | Code editing session |
+| `reasonix chat` | General conversation |
+| `reasonix run <task>` | One-shot task execution |
+| `reasonix commit` | Generate commit message |
+| `reasonix doctor` | Health check |
+| `reasonix sessions` | Session management |
+| `reasonix stats` | Usage statistics |
 
 ## Web Dashboard
 
@@ -70,12 +70,12 @@ reasonix run "修复 src/app.ts 中的类型错误"
 reasonix code --dashboard-port 9100 --dashboard-host 0.0.0.0 /root
 ```
 
-访问 `http://IP:9100/?token=你的token` 即可使用 Web 管理界面。
+Access `http://IP:9100/?token=your-token` for the web management interface.
 
-## 许可证
+## License
 
-本项目基于 [MIT 许可证](LICENSE) 发布。
+This project is released under the [MIT License](LICENSE).
 
 ---
 
-> 上游项目：[esengine/reasonix](https://github.com/esengine/reasonix)
+> Upstream project: [esengine/reasonix](https://github.com/esengine/reasonix)
