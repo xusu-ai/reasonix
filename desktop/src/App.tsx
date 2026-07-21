@@ -1474,6 +1474,13 @@ function TabRuntime({
         e.preventDefault();
         setJobsOpen((v) => !v);
       } else if (e.key === "Escape" && state.busy) {
+        // IME guard: don't abort while an input method is composing.
+        // - `isComposing` covers the standard path.
+        // - `keyCode === 229` catches macOS WKWebView, where composition
+        //   keydowns may report key === "Process" (or "Escape" but keyCode 229).
+        // - Target-tag check can be fooled by WKWebView retargeting IME events
+        //   to <body>, so the composition flags must run first.
+        if (e.isComposing || e.keyCode === 229) return;
         const target = e.target as HTMLElement | null;
         if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA") return;
         e.preventDefault();

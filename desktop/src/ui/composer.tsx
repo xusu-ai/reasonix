@@ -325,6 +325,14 @@ export function Composer({
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // Never treat keys as commands while an IME is composing — the user is
+    // interacting with the candidate window, not the composer. On macOS
+    // WKWebView the keydown may still fire with key === "Escape" while a
+    // Chinese/Japanese candidate list is open; without this guard, ESC would
+    // dismiss the mention/slash popup instead of the IME.
+    // React's KeyboardEvent doesn't type `isComposing`; read it off the
+    // native event.
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (popup) {
       if (e.key === "ArrowDown") {
         e.preventDefault();
