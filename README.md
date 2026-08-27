@@ -1,3 +1,5 @@
+
+
 <p align="center">
   <img src="docs/logo.svg" alt="Reasonix" width="640"/>
 </p>
@@ -61,6 +63,7 @@ Everything in one page. Open your browser and start coding:
 
 - **Node.js** 22.0.0 or higher
 - **npm** 10+
+- **DeepSeek API key** — set `DEEPSEEK_API_KEY` or configure it in the WebUI after the server starts
 
 ### Install & Run
 
